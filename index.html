@@ -843,7 +843,7 @@ function drawChain(links, complete, br) {
     const bl = Math.hypot(dx, dy);
     const leftLink = k > 0 ? links[k - 1] : null, rightLink = links[k] ?? null;
     // CAs sit on the strip edges. Matched neighbours share one atom; a mismatch splits it into
-    // two atoms side by side on the edge, red CA(i) left and black CA(i-1) right, with a warning sign.
+    // two atoms side by side on the edge, black CA(i) left and red CA(i-1) right, with a warning sign.
     const SPLIT = 9 * S, split = l => !!l && !l.match;
     const xa = X(0) + (split(leftLink) ? SPLIT : 0), xb = X(3) - (split(rightLink) ? SPLIT : 0);
     const ya = y(0), yb = y(3);
@@ -855,13 +855,13 @@ function drawChain(links, complete, br) {
     atoms += label(X(1), y(1), "C") + label(X(1), oy, "O") + label(X(2), y(2), "N", nBlue) + label(X(2), hy, "H");
     if (k === 0)   // previous residue not shown: dangling bond
       bonds += bond(xa, y(0), xa - dx * 0.8, y(0) + up * dy * 0.8, `stroke-dasharray="3 3" opacity=".6"`);
-    if (!leftLink || split(leftLink)) atoms += ca(xa, ya, ink);
+    if (!leftLink || split(leftLink)) atoms += ca(xa, ya, red);
     if (rightLink?.match) {   // one shared CA, half red (HNCA i) and half black (HNcoCA i-1)
       const key = `${id}>${rightLink.right}`;
       now.add(key);
       atoms += merged(xb, yb, !snapped.has(key));
     } else if (rightLink) {   // shifts don't match: separate atoms plus a warning sign, away from the bonds
-      atoms += ca(xb, yb, red) +
+      atoms += ca(xb, yb, ink) +
         `<g transform="translate(${X(3) - 12 * S} ${y(3) + (up * 27 - 12) * S}) scale(${S})">${warnSign()}</g>`;
     } else {
       atoms += ca(xb, y(3), red);
